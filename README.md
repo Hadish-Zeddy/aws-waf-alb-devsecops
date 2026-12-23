@@ -46,7 +46,7 @@ terraform plan
 terraform apply
 ```
 
-Type `yes` when Terraform asks for confirmation. When deployment completes, open the `alb_url` output:
+ When deployment completes, open the `alb_url` output:
 
 ```bash
 terraform output -raw alb_url
@@ -84,11 +84,11 @@ aws ssm start-session --target <INSTANCE_ID> --region <AWS_REGION>
 
 No inbound SSH rule is created. Ensure the IAM principal running the command has the relevant SSM permissions.
 
-## Cost and lab safety
+## FinOps check
 
 **This deployment can incur AWS charges.** The largest likely fixed networking cost is the NAT Gateway, which is billed hourly and for data processed. The ALB, public IPv4 addresses, EC2 instances, WAF Web ACL/rules, and data transfer may also incur charges. Check current pricing for your region before applying.
 
-For a short lab, deploy only while needed and destroy it afterwards. Setting `enable_nat_gateway = false` reduces NAT costs but private instances will not have internet access to download Apache packages; deployment will therefore not complete successfully unless you provide another egress path or prebuilt AMI.
+For a mini lab, deploy only while needed and destroy it afterwards. Setting `enable_nat_gateway = false` reduces NAT costs but private instances will not have internet access to download Apache packages; deployment will therefore not complete successfully unless you provide another egress path or prebuilt AMI.
 
 The ALB listener is HTTP-only for this learning lab. For production, configure an ACM certificate, an HTTPS listener on port 443, and redirect HTTP to HTTPS. Also review WAF managed-rule false positives before production use.
 
@@ -100,7 +100,7 @@ Destroy all resources created by this project:
 terraform destroy
 ```
 
-Confirm with `yes`. Check the AWS console afterwards for any resources you created separately.
+Check the AWS console afterwards for any resources you created separately.
 
 ## Suggested extensions
 
