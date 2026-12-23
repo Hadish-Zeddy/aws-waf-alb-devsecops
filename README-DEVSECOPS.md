@@ -109,5 +109,5 @@ docker compose down
 - Prometheus scrapes the CloudWatch exporter; Grafana is available at `http://localhost:3000` after `docker compose up -d`. SonarQube and Prometheus are also bound to localhost.
 - The CloudWatch exporter needs read-only CloudWatch permissions via the host/instance role or standard AWS credential chain. Verify metric dimensions and exporter output for your deployed ALB/WAF before relying on dashboards.
 
-### Cost and operational notes
+### FinOps Check
 ACM public certificates are generally free, but ALB hours/LCUs, WAF, NAT Gateway, S3 requests/storage, CloudWatch Logs/metrics, SNS, EC2 and public IPv4 can incur charges. ALB access logs and WAF logs can contain request metadata; set retention and access policies to meet your privacy requirements. Run `terraform destroy` after the lab.
