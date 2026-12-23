@@ -1,0 +1,39 @@
+region: eu-west-1
+period_seconds: 60
+metrics:
+  - aws_namespace: AWS/ApplicationELB
+    aws_metric_name: RequestCount
+    aws_dimensions: [LoadBalancer]
+    aws_statistics: [Sum]
+  - aws_namespace: AWS/ApplicationELB
+    aws_metric_name: TargetResponseTime
+    aws_dimensions: [LoadBalancer, TargetGroup]
+    aws_statistics: [Average]
+  - aws_namespace: AWS/ApplicationELB
+    aws_metric_name: HTTPCode_ELB_5XX_Count
+    aws_dimensions: [LoadBalancer]
+    aws_statistics: [Sum]
+  - aws_namespace: AWS/ApplicationELB
+    aws_metric_name: HTTPCode_Target_5XX_Count
+    aws_dimensions: [LoadBalancer, TargetGroup]
+    aws_statistics: [Sum]
+  - aws_namespace: AWS/ApplicationELB
+    aws_metric_name: HealthyHostCount
+    aws_dimensions: [LoadBalancer, TargetGroup, AvailabilityZone]
+    aws_statistics: [Average]
+  - aws_namespace: AWS/ApplicationELB
+    aws_metric_name: UnHealthyHostCount
+    aws_dimensions: [LoadBalancer, TargetGroup, AvailabilityZone]
+    aws_statistics: [Average]
+  - aws_namespace: AWS/WAFV2
+    aws_metric_name: AllowedRequests
+    aws_dimensions: [WebACL, Region, Rule]
+    aws_statistics: [Sum]
+  - aws_namespace: AWS/WAFV2
+    aws_metric_name: BlockedRequests
+    aws_dimensions: [WebACL, Region, Rule]
+    aws_statistics: [Sum]
+  - aws_namespace: AWS/WAFV2
+    aws_metric_name: CountedRequests
+    aws_dimensions: [WebACL, Region, Rule]
+    aws_statistics: [Sum]

@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euxo pipefail
+
+apt-get update -y
+DEBIAN_FRONTEND=noninteractive apt-get install -y apache2
+
+cat > /var/www/html/index.html <<'HTML'
+<!doctype html>
+<html>
+<head><title>Cloud Security WAF + ALB Lab</title></head>
+<body>
+  <h1>Apache server ${server_number}</h1>
+  <p>Request successfully reached an EC2 instance behind the Application Load Balancer.</p>
+</body>
+</html>
+HTML
+
+systemctl enable apache2
+systemctl restart apache2
