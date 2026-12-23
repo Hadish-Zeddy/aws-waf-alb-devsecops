@@ -84,7 +84,7 @@ aws ssm start-session --target <INSTANCE_ID> --region <AWS_REGION>
 
 No inbound SSH rule is created. Ensure the IAM principal running the command has the relevant SSM permissions.
 
-## Cost and lab safety
+## FinOps Check
 
 **This deployment can incur AWS charges.** The largest likely fixed networking cost is the NAT Gateway, which is billed hourly and for data processed. The ALB, public IPv4 addresses, EC2 instances, WAF Web ACL/rules, and data transfer may also incur charges. Check current pricing for your region before applying.
 
