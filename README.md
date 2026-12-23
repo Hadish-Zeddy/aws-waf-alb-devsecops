@@ -46,7 +46,7 @@ terraform plan
 terraform apply
 ```
 
-Type `yes` when Terraform asks for confirmation. When deployment completes, open the `alb_url` output:
+when Terraform asks for confirmation. When deployment completes, open the `alb_url` output:
 
 ```bash
 terraform output -raw alb_url
@@ -100,7 +100,7 @@ Destroy all resources created by this project:
 terraform destroy
 ```
 
-Confirm with `yes`. Check the AWS console afterwards for any resources you created separately.
+Check the AWS console afterwards for any resources you created separately.
 
 ## Suggested extensions
 
@@ -135,5 +135,5 @@ See [README-DEVSECOPS.md](README-DEVSECOPS.md) for Jenkins, SonarQube, Trivy, Pr
 - Prometheus scrapes the CloudWatch exporter; Grafana is available at `http://localhost:3000` after `docker compose up -d`. SonarQube and Prometheus are also bound to localhost.
 - The CloudWatch exporter needs read-only CloudWatch permissions via the host/instance role or standard AWS credential chain. Verify metric dimensions and exporter output for your deployed ALB/WAF before relying on dashboards.
 
-### Cost and operational notes
+### FinOps Considerations
 ACM public certificates are generally free, but ALB hours/LCUs, WAF, NAT Gateway, S3 requests/storage, CloudWatch Logs/metrics, SNS, EC2 and public IPv4 can incur charges. ALB access logs and WAF logs can contain request metadata; set retention and access policies to meet your privacy requirements. Run `terraform destroy` after the lab.
